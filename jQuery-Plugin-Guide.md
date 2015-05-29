@@ -1,5 +1,7 @@
 ## Overview
 
+This document was originally written in late 2012.
+
 This document attempts to capture the core aspects of writing "good" jQuery plugins.
 
 Note: There are many different versions of "good".
