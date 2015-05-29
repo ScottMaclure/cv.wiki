@@ -1,10 +1,11 @@
-# Overview
+## Overview
 
 This document attempts to capture the core aspects of writing "good" jQuery plugins.
 
 Note: There are many different versions of "good".
 
 The main points are:
+
 * Create a JS file for each plugin, rather than something like functions.js (maintenence).
 * Bind against a class selector (performance, flexibility).
 * Use "fn-" prefix (E.g. fn-myPlugin) to distinguish this class against presentation classes.
@@ -22,7 +23,7 @@ The main points are:
 * Use JSHint to check your code. These tools can be integrated into your editor, too.
 * Use the "one true brace" style, which avoids the "semicolon insertion" bug.
 
-# Boilerplate Code
+## Boilerplate Code
 
 The following is the bare-minimum to get an idea of the code/syntax:
 
@@ -120,7 +121,7 @@ $(document).ready(function(){
 });
 ```
 
-# Global definitions for jshint
+## Global definitions for jshint
 
 If a global object is expected, you can avoid jshint complaining by adding this to the first line in your JS file:
 
@@ -130,9 +131,9 @@ If a global object is expected, you can avoid jshint complaining by adding this 
 
 You really want to pass your dependencies into your closure. Good practice.
 
-# Technical design issues with writing plugins
+## Technical design issues with writing plugins
 
-# What is a plugin?
+### What is a plugin?
 
 The short answer: something that will be attached to a DOM element to perform some UI-centric tasks for you. It will be part of the jQuery "fn namespace", and activated like:
 
@@ -152,7 +153,7 @@ If you are in that situation, a good solution in the short-term is to emit gener
 
 Another approach is to abstract common behaviour in the plugins into helper/utility objects, and then create a new plugin which is a kind of "hybrid" of the other two. That leads into Blake's "behaviours" design, however, which separates "plugins" into two types of objects: "behaviours" (which are attached to DOM) and "interfaces" (which are used by behaviours, and represent generic functionality used by behaviours). But that's another topic.
 
-## Try to keep your plugins small in scope
+### Try to keep your plugins small in scope
 
 Rather than creating monolithic plugins that do everything for you (which leads to violation of DRY principle), try to break them down to some sensible "building block" level. This allows you to combine plugins on various elements in your DOM (which is a huge benefit), and it keeps your plugin files small and testable.
 
@@ -162,7 +163,7 @@ For example, in a previous project we built some fairly involved "admin UI" usin
 
 One such example is how we used an "ajax loader" plugin with an "overlay" plugin, so when an admin clicks some "edit" icon, they load an interface into an overlay via an ajax call.
 
-# External Resources
+## External Resources
 
 Probably a bit out-of-date, but a good read:
 
